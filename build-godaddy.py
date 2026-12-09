@@ -16,6 +16,7 @@ PAGES = {
     "index.html": ("0bc5021a0de6667c437d954d962de38881b2860c", "images/web/", ""),
     "weapons/index.html": ("4bb4090c0d197e008c94818e0b2c5275b64b3c3b", "weapons/images/web/", "weapons/"),
     "violent-crime/index.html": ("9339654788148c25eab32997669fac6a0b25ea19", "violent-crime/images/web/", "violent-crime/"),
+    "practice-areas/index.html": ("4d64c1a9660780a5162fc6280158d2390321ec77", "practice-areas/images/web/", "practice-areas/"),
 }
 
 
