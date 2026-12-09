@@ -76,10 +76,10 @@ sharing a draft by email or file-sharing link. Open it in any browser. It is not
 # Practice Areas Page
 
 Redesign of https://fellers-law.com/practice-areas (scope class `.fl-pa`): light hero with a
-staggered pair of attorney photos, six practice-area cards (original stock photos still load
+staggered pair of attorney photos, six practice-area cards linking to the service pages (original stock photos still load
 from GoDaddy's img1.wsimg.com, with a navy/icon fallback underneath), a call banner between
-the card rows, and a contact section with the firm's address, hours, email and phone.
+the card rows (removed), and a contact section with the firm's address, hours, email and phone.
 
 - `practice-areas/index.html` – full page
-- `practice-areas/godaddy-body.html` – one GoDaddy block (~35,300 characters)
+- `practice-areas/godaddy-body.html` – one GoDaddy block (~33,000 characters)
 - `previews/practice-areas-preview.html` – client preview (attorney photos embedded)

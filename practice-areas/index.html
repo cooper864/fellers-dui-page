@@ -93,21 +93,13 @@
   .fl-pa .pa-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; font-weight: 500; line-height: 1.45; }
   .fl-pa .pa-list li svg { width: 18px; height: 18px; color: var(--gold-500); flex: none; margin-top: 2px; }
   .fl-pa .pa-list a { color: var(--navy-800); text-decoration-color: var(--gold-500); text-underline-offset: 3px; }
-  .fl-pa .pa-call { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-800); text-decoration: none; }
-  .fl-pa .pa-call svg { width: 18px; height: 18px; color: var(--gold-500); }
-  .fl-pa .pa-call:hover { color: var(--gold-500); }
+  .fl-pa .pa-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .fl-pa .pa-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-800); text-decoration: none; }
+  .fl-pa .pa-more svg { width: 16px; height: 16px; color: var(--gold-500); transition: transform .15s ease; }
+  .fl-pa .pa-more:hover { color: var(--gold-500); }
+  .fl-pa .pa-more:hover svg { transform: translateX(3px); }
+  .fl-pa .pa-cities a { color: var(--navy-800); font-weight: 600; text-decoration-color: var(--gold-500); text-underline-offset: 3px; }
 
-  /* ---------- Call banner between the card rows ---------- */
-  .fl-pa .pa-banner {
-    position: relative; overflow: hidden; margin: 56px 0; border-radius: 20px; background: var(--navy-950); color: var(--white);
-    display: grid; grid-template-columns: 1.25fr .75fr; align-items: stretch; box-shadow: var(--shadow);
-  }
-  .fl-pa .pa-banner-copy { position: relative; z-index: 1; padding: 52px 56px; }
-  .fl-pa .pa-banner h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 26px; }
-  .fl-pa .pa-banner h2 .gold { color: var(--gold-400); }
-  .fl-pa .pa-banner-photo { position: relative; min-height: 280px; }
-  .fl-pa .pa-banner-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
-  .fl-pa .pa-banner-photo::after { content: ""; position: absolute; top: 0; bottom: 0; left: -4px; right: 0; background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-950) 3%, rgba(7,15,34,0) 55%); }
 
   /* ---------- Contact ---------- */
   .fl-pa .pa-contact { background: var(--cream); margin-top: 96px; }
@@ -148,9 +140,6 @@
     .fl-pa .pa-hero-grid > *, .fl-pa .pa-contact-grid > * { grid-area: auto !important; }
     .fl-pa .pa-photos { max-width: 560px; margin: 8px 0 28px; }
     .fl-pa .pa-grid { grid-template-columns: 1fr 1fr; }
-    .fl-pa .pa-banner { grid-template-columns: 1fr; }
-    .fl-pa .pa-banner-photo { min-height: 240px; order: -1; }
-    .fl-pa .pa-banner-photo::after { left: 0; background: linear-gradient(0deg, var(--navy-950) 0%, rgba(7,15,34,0) 50%); }
     .fl-pa .pa-contact-photo { max-width: 520px; margin-bottom: 28px; }
   }
 
@@ -175,10 +164,6 @@
     .fl-pa .pa-body { padding: 32px 18px 18px; }
     .fl-pa .pa-card h3 { font-size: 21px; }
     .fl-pa .pa-lede, .fl-pa .pa-list li { font-size: 14.5px; }
-    .fl-pa .pa-banner { margin: 36px 0; border-radius: 16px; }
-    .fl-pa .pa-banner-copy { padding: 4px 20px 26px; }
-    .fl-pa .pa-banner h2 { font-size: 23px; margin-bottom: 18px; }
-    .fl-pa .pa-banner-photo { min-height: 200px; }
     .fl-pa .pa-contact { margin-top: 48px; }
     .fl-pa .pa-contact h2 { font-size: 30px; }
     .fl-pa .pa-contact-lede { font-size: 16.5px; margin-bottom: 18px; }
@@ -210,7 +195,7 @@
         <img src="images/brandon-courtroom.jpg" alt="Brandon K. Fellers, criminal defense attorney" width="760" height="1140">
         <img src="images/kristin-courtroom.jpg" alt="Kristin S. Fellers, criminal defense attorney" width="720" height="900">
       </div>
-      <p class="pa-cities">Criminal Defense Attorneys serving Virginia Beach, Norfolk, Chesapeake, Portsmouth, Suffolk, Hampton, and Newport News</p>
+      <p class="pa-cities"><a href="https://fellers-law.com/criminal-defense-lawyer">Criminal Defense Attorneys</a> serving Virginia Beach, Norfolk, Chesapeake, Portsmouth, Suffolk, Hampton, and Newport News</p>
       <div class="pa-cta">
         <a class="btn btn-gold" href="tel:+17579903138">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
@@ -221,7 +206,7 @@
     </div>
   </section>
 
-  <!-- PRACTICE AREAS ROW 1 -->
+  <!-- PRACTICE AREAS -->
   <section class="pa-areas">
     <div class="wrap">
       <ul class="pa-grid">
@@ -241,7 +226,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="https://fellers-law.com/weapons-and-firearms">Weapons &amp; Firearm Offenses</a></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Federal Cases &amp; Investigations</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/violent-crimes">Violent crime defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
         <li class="pa-card">
@@ -259,7 +244,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Solicitation &amp; Prostitution</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Petitions for Sex Offender Registry Removal</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/sexual-offense">Sexual offense defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
         <li class="pa-card">
@@ -277,34 +262,9 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Traffic Offenses &amp; Hit and Run</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>License Restorations</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/dui-lawyer-1">DUI defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pa-more" href="https://fellers-law.com/drug-possession">Drug charge defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CALL BANNER -->
-  <div class="wrap">
-    <div class="pa-banner">
-      <div class="pa-banner-copy">
-        <span class="eyebrow">Free Consultation</span>
-        <h2>Facing charges? Get clear answers now. <span class="gold">Talk with Fellers Law today about your case and your options.</span></h2>
-        <a class="btn btn-gold" href="tel:757-990-3138">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          Call Fellers Law
-        </a>
-      </div>
-      <div class="pa-banner-photo">
-        <img src="images/attorneys-courtroom-hero.jpg" alt="Brandon and Kristin Fellers of Fellers Law" width="1100" height="1397" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <!-- PRACTICE AREAS ROW 2 -->
-  <section class="pa-areas" style="padding-top:0">
-    <div class="wrap">
-      <ul class="pa-grid">
         <li class="pa-card">
           <div class="pa-media">
             <span class="pa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></svg></span>
@@ -320,7 +280,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Security Clearance Defense</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>DCJS &amp; Administrative Investigations</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/criminal-defense-lawyer">Criminal defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
         <li class="pa-card">
@@ -338,7 +298,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Juvenile Offenses</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Foster Care &amp; Adoption</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/domestic-assault-attorney-1">Domestic assault defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
         <li class="pa-card">
@@ -357,7 +317,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Forfeitures of Property</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Probation Violations</span></li>
             </ul>
-            <a class="pa-call" href="tel:+17579903138"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Talk to us about your case</a>
+            <div class="pa-links"><a class="pa-more" href="https://fellers-law.com/criminal-defense-lawyer">Criminal defense<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </li>
       </ul>
