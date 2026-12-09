@@ -83,3 +83,16 @@ the card rows (removed), and a contact section with the firm's address, hours, e
 - `practice-areas/index.html` – full page
 - `practice-areas/godaddy-body.html` – one GoDaddy block (~33,000 characters)
 - `previews/practice-areas-preview.html` – client preview (attorney photos embedded)
+
+---
+
+# Drug Possession Page
+
+Redesign of https://fellers-law.com/drug-possession (scope class `.fl-dp`): navy hero with an
+arch-framed attorney photo, 360-degree section, topic articles beside a sticky call card,
+case results as cards (disclaimer kept), two-column FAQ with FAQPage structured data, and a
+final call band. Stock photos still load from GoDaddy (navy/icon fallback underneath).
+
+- `drug-possession/index.html` – full page
+- `drug-possession/godaddy-body.html` – one GoDaddy block (~38,500 characters)
+- `previews/drug-possession-preview.html` – client preview

@@ -17,6 +17,7 @@ PAGES = {
     "weapons/index.html": ("4bb4090c0d197e008c94818e0b2c5275b64b3c3b", "weapons/images/web/", "weapons/"),
     "violent-crime/index.html": ("9339654788148c25eab32997669fac6a0b25ea19", "violent-crime/images/web/", "violent-crime/"),
     "practice-areas/index.html": ("4d64c1a9660780a5162fc6280158d2390321ec77", "practice-areas/images/web/", "practice-areas/"),
+    "drug-possession/index.html": ("f1d8e8e5061e16a2fe2a970d5991acb7187380f4", "drug-possession/images/web/", "drug-possession/"),
 }
 
 
@@ -25,7 +26,7 @@ def build(src, commit, image_dir, out):
     s = s.replace('src="images/', f'src="{REPO}{commit}/{image_dir}')
     s = re.sub(r'\n  <!-- STICKY MOBILE CALL BAR -->.*?\n  </div>\n', "\n", s, flags=re.S)
     s = s.replace(" padding-bottom: 76px;", "")
-    s = re.sub(r"<a (?!target)", '<a target="_top" ', s)
+    s = re.sub(r"<a (?![^>]*\btarget=)", '<a target="_top" ', s)
 
     fonts = re.search(r'<link href="https://fonts.googleapis.com[^>]*>', s).group(0)
     style = re.search(r"<style>.*?</style>", s, re.S).group(0)

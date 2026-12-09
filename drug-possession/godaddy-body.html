@@ -1,0 +1,395 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* All styles are scoped to .fl-dp. Markup is in phone order; desktop rearranges with grid. */
+  .fl-dp {
+    --navy-950: #070f22; --navy-900: #0a1630; --navy-800: #0f1f3d; --navy-700: #16294f;
+    --gold-500: #c9a24a; --gold-400: #dcb964; --gold-100: #f6eedb;
+    --cream: #faf7f1; --line: #e7e1d4; --ink: #1c2333; --muted: #5a6275; --white: #ffffff;
+    --radius: 14px; --shadow: 0 22px 48px -22px rgba(10, 22, 48, .5);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink); background: var(--white); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased;
+  }
+  .fl-dp *, .fl-dp *::before, .fl-dp *::after { box-sizing: border-box; }
+  .fl-dp img { max-width: 100%; height: auto; display: block; }
+  .fl-dp svg { display: block; }
+  .fl-dp h1, .fl-dp h2, .fl-dp h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+  .fl-dp p { margin: 0 0 1em; }
+  .fl-dp a { color: inherit; }
+  .fl-dp .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .fl-dp section { padding: 96px 0; }
+  .fl-dp .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-500); margin-bottom: 14px; }
+  .fl-dp .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 32px; border-radius: 10px; font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: transform .15s ease; }
+  .fl-dp .btn svg { width: 20px; height: 20px; flex: none; }
+  .fl-dp .btn:hover { transform: translateY(-2px); }
+  .fl-dp .btn-gold { background: linear-gradient(180deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); box-shadow: 0 12px 26px -12px rgba(201,162,74,.85); }
+  .fl-dp .btn-ghost { border: 2px solid rgba(220,185,100,.6); color: var(--white); padding: 16px 28px; }
+  .fl-dp .text-link { color: var(--navy-800); font-weight: 600; text-decoration-color: var(--gold-500); text-underline-offset: 3px; }
+
+  /* ---------- Hero: navy with an arch-framed photo ---------- */
+  .fl-dp .dp-hero { background: radial-gradient(900px 460px at 85% 10%, rgba(201,162,74,.16), transparent 60%), var(--navy-950); color: var(--white); padding: 80px 0 88px; overflow: hidden; }
+  .fl-dp .dp-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; column-gap: 64px; align-items: center; grid-template-areas: "eyebrow photo" "title photo" "lede photo" "cta photo"; }
+  .fl-dp .dp-hero-grid > .eyebrow { grid-area: eyebrow; align-self: end; }
+  .fl-dp .dp-hero-grid > h1 { grid-area: title; }
+  .fl-dp .dp-hero-grid > .dp-arch { grid-area: photo; }
+  .fl-dp .dp-hero-grid > .dp-lede { grid-area: lede; }
+  .fl-dp .dp-hero-grid > .dp-cta { grid-area: cta; align-self: start; }
+  .fl-dp .dp-hero h1 { font-size: clamp(36px, 4.6vw, 56px); font-weight: 800; margin-bottom: 20px; }
+  .fl-dp .dp-hero h1 .gold { color: var(--gold-400); }
+  .fl-dp .dp-lede { font-size: 19px; color: rgba(255,255,255,.82); max-width: 560px; margin-bottom: 30px; }
+  .fl-dp .dp-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fl-dp .dp-arch { position: relative; max-width: 420px; justify-self: end; width: 100%; }
+  .fl-dp .dp-arch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 220px 220px 16px 16px; border: 3px solid var(--gold-500); }
+  .fl-dp .dp-arch .dp-tag { position: absolute; left: -24px; bottom: 32px; background: var(--white); color: var(--navy-800); border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow); font-weight: 700; font-size: 14px; line-height: 1.35; }
+  .fl-dp .dp-arch .dp-tag small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+
+  /* ---------- 360 perspective ---------- */
+  .fl-dp .dp-360-grid { display: grid; grid-template-columns: 1.1fr .9fr; column-gap: 72px; align-items: center; grid-template-areas: "head media" "text media"; }
+  .fl-dp .dp-360-grid > .dp-head { grid-area: head; align-self: end; }
+  .fl-dp .dp-360-grid > .dp-media { grid-area: media; }
+  .fl-dp .dp-360-grid > .dp-text { grid-area: text; align-self: start; }
+  .fl-dp .dp-head h2 { font-size: clamp(30px, 3.6vw, 44px); color: var(--navy-800); }
+  .fl-dp .dp-text p { font-size: 17.5px; }
+  .fl-dp .dp-found { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; padding: 0; list-style: none; }
+  .fl-dp .dp-found li { display: flex; align-items: center; gap: 8px; background: var(--gold-100); border: 1px solid rgba(201,162,74,.45); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; color: var(--navy-800); }
+  .fl-dp .dp-found svg { width: 16px; height: 16px; color: var(--gold-500); }
+  .fl-dp .dp-photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: linear-gradient(150deg, var(--navy-900), var(--navy-700)); }
+  .fl-dp .dp-photo .dp-icon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold-400); }
+  .fl-dp .dp-photo .dp-icon svg { width: 56px; height: 56px; }
+  .fl-dp .dp-photo .dp-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .fl-dp .dp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+
+  /* ---------- Articles with a sticky call card ---------- */
+  .fl-dp .dp-topics { background: var(--cream); }
+  .fl-dp .dp-topics-grid { display: grid; grid-template-columns: 330px 1fr; gap: 48px; align-items: start; }
+  .fl-dp .dp-aside { position: sticky; top: 24px; background: var(--navy-900); color: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .fl-dp .dp-aside img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 15%; }
+  .fl-dp .dp-aside-body { padding: 24px; }
+  .fl-dp .dp-aside strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 22px; line-height: 1.3; margin-bottom: 14px; }
+  .fl-dp .dp-aside ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: rgba(255,255,255,.85); }
+  .fl-dp .dp-aside li { display: flex; gap: 10px; align-items: flex-start; }
+  .fl-dp .dp-aside li svg { width: 17px; height: 17px; color: var(--gold-400); flex: none; margin-top: 3px; }
+  .fl-dp .dp-aside .btn { width: 100%; padding: 16px 18px; font-size: 15px; }
+  .fl-dp .dp-articles { display: grid; gap: 28px; }
+  .fl-dp .dp-article { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-columns: 260px 1fr; }
+  .fl-dp .dp-article .dp-photo { aspect-ratio: auto; height: 100%; min-height: 220px; border-radius: 0; box-shadow: none; }
+  .fl-dp .dp-article-body { padding: 30px 32px; }
+  .fl-dp .dp-num { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 15px; letter-spacing: .1em; color: var(--gold-500); margin-bottom: 6px; }
+  .fl-dp .dp-article h3 { font-size: 25px; color: var(--navy-800); margin-bottom: 12px; }
+  .fl-dp .dp-article p { font-size: 16px; color: #2f3646; }
+  .fl-dp .dp-article p:last-child { margin-bottom: 0; }
+
+  /* ---------- Case results ---------- */
+  .fl-dp .dp-results { position: relative; color: rgba(255,255,255,.86); background: var(--navy-950); overflow: hidden; }
+  .fl-dp .dp-results-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .14; }
+  .fl-dp .dp-results .wrap { position: relative; }
+  .fl-dp .dp-results-head { max-width: 760px; margin-bottom: 40px; }
+  .fl-dp .dp-results h2 { font-size: clamp(30px, 3.6vw, 44px); color: var(--white); }
+  .fl-dp .dp-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .fl-dp .dp-case { display: flex; flex-direction: column; background: rgba(255,255,255,.05); border: 1px solid rgba(220,185,100,.3); border-radius: var(--radius); padding: 26px 24px; }
+  .fl-dp .dp-case .dp-court { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 12px; }
+  .fl-dp .dp-case .dp-court svg { width: 15px; height: 15px; }
+  .fl-dp .dp-case h3 { font-size: 20px; color: var(--white); line-height: 1.3; margin-bottom: 14px; }
+  .fl-dp .dp-case dl { margin: 0; display: grid; gap: 12px; flex: 1; }
+  .fl-dp .dp-case dt { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 3px; }
+  .fl-dp .dp-case dd { margin: 0; font-size: 15px; line-height: 1.55; }
+  .fl-dp .dp-case .dp-result { margin-top: 4px; padding: 14px 16px; border-radius: 10px; background: rgba(220,185,100,.14); border-left: 3px solid var(--gold-400); }
+  .fl-dp .dp-case .dp-result dd { color: var(--white); font-weight: 600; }
+  .fl-dp .dp-disclaimer { margin: 26px 0 0; font-size: 13.5px; color: rgba(255,255,255,.55); max-width: 900px; }
+  .fl-dp .dp-urgent { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; background: var(--gold-100); color: var(--navy-800); border-radius: var(--radius); padding: 30px 34px; }
+  .fl-dp .dp-urgent p { margin: 0; font-size: 17px; }
+  .fl-dp .dp-urgent strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 23px; margin-bottom: 4px; }
+  .fl-dp .dp-urgent a.text-link { color: var(--navy-800); }
+  .fl-dp .dp-urgent .btn { flex: none; }
+
+  /* ---------- FAQ: two columns of cards ---------- */
+  .fl-dp .dp-faq .dp-head { text-align: center; margin-bottom: 40px; }
+  .fl-dp .dp-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .fl-dp .dp-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .fl-dp .dp-faq details[open] { border-color: var(--gold-500); box-shadow: 0 12px 28px -20px rgba(10,22,48,.45); }
+  .fl-dp .dp-faq summary { list-style: none; cursor: pointer; display: flex; gap: 14px; align-items: flex-start; padding: 22px; font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--navy-800); }
+  .fl-dp .dp-faq summary::-webkit-details-marker { display: none; }
+  .fl-dp .dp-faq summary .q { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy-800); color: var(--gold-400); font-family: "Playfair Display", Georgia, serif; font-size: 15px; }
+  .fl-dp .dp-faq summary .t { flex: 1; padding-top: 3px; }
+  .fl-dp .dp-faq summary::after { content: "+"; flex: none; color: var(--gold-500); font-size: 24px; line-height: 1; padding-top: 4px; transition: transform .2s ease; }
+  .fl-dp .dp-faq details[open] summary::after { transform: rotate(45deg); }
+  .fl-dp .dp-faq .answer { padding: 0 22px 22px 66px; color: var(--muted); font-size: 15.5px; }
+  .fl-dp .dp-faq .answer p { margin: 0; }
+
+  /* ---------- Final band ---------- */
+  .fl-dp .dp-final { background: var(--navy-950); color: var(--white); padding: 56px 0; border-top: 3px solid var(--gold-500); }
+  .fl-dp .dp-final-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .fl-dp .dp-final h2 { margin: 0; font-size: clamp(26px, 3vw, 38px); }
+  .fl-dp .dp-final h2 .gold { color: var(--gold-400); }
+  .fl-dp .dp-final .btn { flex: none; }
+
+  .fl-dp .callbar { display: none; }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 960px) {
+    .fl-dp section { padding: 72px 0; }
+    .fl-dp .dp-hero-grid, .fl-dp .dp-360-grid { grid-template-columns: 1fr; grid-template-areas: none; }
+    /* desktop names each piece's area; clear them so pieces stack in markup order */
+    .fl-dp .dp-hero-grid > *, .fl-dp .dp-360-grid > * { grid-area: auto !important; }
+    .fl-dp .dp-arch { justify-self: start; max-width: 380px; margin: 4px 0 28px; }
+    .fl-dp .dp-360-grid > .dp-media { margin-bottom: 24px; }
+    .fl-dp .dp-topics-grid { grid-template-columns: 1fr; }
+    .fl-dp .dp-aside { position: static; display: grid; grid-template-columns: 220px 1fr; }
+    .fl-dp .dp-aside img { height: 100%; aspect-ratio: auto; }
+    .fl-dp .dp-cases { grid-template-columns: 1fr; }
+    .fl-dp .dp-urgent { flex-direction: column; align-items: stretch; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 640px) {
+    .fl-dp { font-size: 15px; line-height: 1.6; }
+    .fl-dp .wrap { padding: 0 16px; }
+    .fl-dp section { padding: 48px 0; }
+    .fl-dp .eyebrow { font-size: 11px; margin-bottom: 8px; }
+    .fl-dp .btn { width: 100%; padding: 15px 20px; font-size: 14px; }
+    .fl-dp .dp-hero { padding: 36px 0 44px; }
+    .fl-dp .dp-hero h1 { font-size: 30px; margin-bottom: 18px; }
+    .fl-dp .dp-arch { max-width: none; margin: 0 0 20px; }
+    .fl-dp .dp-arch img { aspect-ratio: 4 / 3.6; border-radius: 160px 160px 14px 14px; }
+    .fl-dp .dp-arch .dp-tag { left: 10px; bottom: 12px; padding: 10px 14px; font-size: 13px; }
+    .fl-dp .dp-lede { font-size: 15.5px; margin-bottom: 20px; }
+    .fl-dp .dp-cta { flex-direction: column; gap: 10px; }
+    .fl-dp .dp-head h2 { font-size: 26px; margin-bottom: 16px; }
+    .fl-dp .dp-text p { font-size: 15px; }
+    .fl-dp .dp-found li { font-size: 12.5px; padding: 6px 11px; }
+    .fl-dp .dp-aside { grid-template-columns: 1fr; }
+    .fl-dp .dp-aside img { aspect-ratio: 16 / 9; height: auto; }
+    .fl-dp .dp-aside-body { padding: 18px; }
+    .fl-dp .dp-aside strong { font-size: 19px; }
+    .fl-dp .dp-articles { gap: 16px; }
+    .fl-dp .dp-article { grid-template-columns: 1fr; }
+    .fl-dp .dp-article .dp-photo { min-height: 0; aspect-ratio: 2 / 1; height: auto; }
+    .fl-dp .dp-article-body { padding: 20px 18px; }
+    .fl-dp .dp-article h3 { font-size: 21px; }
+    .fl-dp .dp-article p { font-size: 14.5px; }
+    .fl-dp .dp-results-head { margin-bottom: 24px; }
+    .fl-dp .dp-results h2 { font-size: 26px; }
+    .fl-dp .dp-case { padding: 20px 18px; }
+    .fl-dp .dp-case h3 { font-size: 18px; }
+    .fl-dp .dp-case dd { font-size: 14px; }
+    .fl-dp .dp-urgent { padding: 22px 18px; margin-top: 28px; }
+    .fl-dp .dp-urgent strong { font-size: 20px; }
+    .fl-dp .dp-urgent p { font-size: 15px; }
+    .fl-dp .dp-faq .dp-head { margin-bottom: 24px; }
+    .fl-dp .dp-faq-grid { grid-template-columns: 1fr; gap: 10px; }
+    .fl-dp .dp-faq summary { padding: 16px; font-size: 15px; gap: 12px; }
+    .fl-dp .dp-faq summary .q { width: 26px; height: 26px; font-size: 13px; }
+    .fl-dp .dp-faq .answer { padding: 0 16px 16px 54px; font-size: 14.5px; }
+    .fl-dp .dp-final { padding: 40px 0; }
+    .fl-dp .dp-final-inner { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; }
+    .fl-dp .dp-final h2 { font-size: 24px; }
+    .fl-dp .callbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(7,15,34,.97); box-shadow: 0 -8px 24px rgba(0,0,0,.25); }
+  }
+</style>
+<div class="fl-dp">
+  <!-- HERO -->
+  <section class="dp-hero">
+    <div class="wrap dp-hero-grid">
+      <span class="eyebrow">Drug Possession Defense · Virginia Beach</span>
+      <h1>Expert Drug Charge Defense Attorney <span class="gold">in Virginia Beach, VA</span></h1>
+      <div class="dp-arch">
+        <img src="https://cdn.jsdelivr.net/gh/cooper864/fellers-dui-page@f1d8e8e5061e16a2fe2a970d5991acb7187380f4/drug-possession/images/web/attorneys-courtroom-standing.jpg" alt="Brandon and Kristin Fellers, drug charge defense attorneys" width="820" height="1025">
+        <div class="dp-tag">Former Prosecutors<small>Brandon &amp; Kristin Fellers</small></div>
+      </div>
+      <p class="dp-lede">Facing drug charges in Virginia Beach, VA? As former prosecutors, Brandon and Kristin offer a 360-degree defense strategy. Contact Fellers Law 24/7.</p>
+      <div class="dp-cta">
+        <a target="_top" class="btn btn-gold" href="tel:+17579903138">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Call 757-990-3138
+        </a>
+        <a target="_top" class="btn btn-ghost" href="https://fellers-law.com/contact-us-1">Contact Fellers Law</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 360 PERSPECTIVE -->
+  <section>
+    <div class="wrap dp-360-grid">
+      <div class="dp-head">
+        <span class="eyebrow">Our Approach</span>
+        <h2>A 360-Degree Perspective on Drug Possession Charges</h2>
+      </div>
+      <div class="dp-media">
+        <div class="dp-photo">
+          <span class="dp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <div class="dp-img" role="img" aria-label="A drug possession lawyer reviews case files in a quiet office." style="background-image:url('https://img1.wsimg.com/isteam/stock/D1xjw64/:/rs=w:900,cg:true,m')"></div>
+        </div>
+      </div>
+      <div class="dp-text">
+        <p>Defeating a constructive possession charge requires knowing exactly how the state plans to prove "dominion and control." We don't just guess at their strategy. Brandon spent over a decade building these exact cases as a prosecutor in Chesapeake, and Kristin has aggressively litigated them from both sides of the aisle as a former prosecutor and public defender in Norfolk.</p>
+        <ul class="dp-found">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Glove box</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Shared residence</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Common area</li>
+        </ul>
+        <p>At Fellers Law, we use this 360-degree perspective to meticulously dismantle the prosecution's evidence. Whether drugs were found in a glove box, a shared residence, or a common area, we know how to challenge the "knowledge and intent" requirements that the Commonwealth must prove to secure a conviction. Furthermore, our newly established Virginia Beach, VA, suite provides a secure, completely confidential environment to discuss the sensitive details of your case without judgment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="dp-topics">
+    <div class="wrap dp-topics-grid">
+      <aside class="dp-aside">
+        <img src="https://cdn.jsdelivr.net/gh/cooper864/fellers-dui-page@f1d8e8e5061e16a2fe2a970d5991acb7187380f4/drug-possession/images/web/attorneys-office.jpg" alt="Brandon and Kristin Fellers in the Fellers Law office" width="900" height="1124" loading="lazy">
+        <div class="dp-aside-body">
+          <strong>Charged with possession? Talk to a former prosecutor.</strong>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Former Chesapeake &amp; Norfolk prosecutors</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Military &amp; security clearance defense</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>First-offender program advocacy</li>
+          </ul>
+          <a target="_top" class="btn btn-gold" href="tel:+17579903138">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            Call 757-990-3138
+          </a>
+        </div>
+      </aside>
+      <div class="dp-articles">
+        <article class="dp-article">
+          <div class="dp-photo"><img src="https://cdn.jsdelivr.net/gh/cooper864/fellers-dui-page@f1d8e8e5061e16a2fe2a970d5991acb7187380f4/drug-possession/images/web/brandon-courtroom.jpg" alt="Brandon Fellers, Virginia Military Institute alumnus and drug charge defense attorney" width="760" height="1140" loading="lazy"></div>
+          <div class="dp-article-body">
+            <span class="dp-num">01</span>
+            <h3>Defending Military Service Members Against Drug Charges</h3>
+            <p>For active-duty military personnel in Hampton Roads, a drug possession charge—even a misdemeanor—is a career-ending threat. Beyond civilian court penalties, service members face the loss of security clearances, administrative separation, and severe UCMJ consequences. Led in part by Virginia Military Institute alumnus Brandon Fellers, Fellers Law has a proven track record of fighting to protect the careers and futures of our local service members. We understand the high stakes of military life and provide a drug charge defense attorney who can navigate both civilian legal hurdles and the military's zero-tolerance policies.</p>
+          </div>
+        </article>
+        <article class="dp-article">
+          <div class="dp-photo">
+            <span class="dp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <div class="dp-img" style="background-image:url('https://img1.wsimg.com/isteam/stock/npQAExP/:/rs=w:1200,h:600,cg:true,m/cr=w:1200,h:600')"></div>
+          </div>
+          <div class="dp-article-body">
+            <span class="dp-num">02</span>
+            <h3>Local Defense Across the Seven Cities of Hampton Roads</h3>
+            <p>Whether you were arrested in Virginia Beach, VA, or pulled over on the interstate, you need a defense team deeply embedded in the local legal landscape. We actively defend clients across all Seven Cities of Hampton Roads. From the Chesapeake General District Court to the Norfolk Circuit Court, we understand the local dockets, diversion program nuances, and specific prosecutorial priorities of each jurisdiction. A drug possession lawyer who knows the nuances of individual courthouses can often find paths to mitigation that an outsider might miss.</p>
+          </div>
+        </article>
+        <article class="dp-article">
+          <div class="dp-photo">
+            <span class="dp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+            <div class="dp-img" style="background-image:url('https://img1.wsimg.com/isteam/stock/9467/:/rs=w:1200,h:600,cg:true,m/cr=w:1200,h:600')"></div>
+          </div>
+          <div class="dp-article-body">
+            <span class="dp-num">03</span>
+            <h3>Navigating VA Code § 18.2-251 with Expert Insight</h3>
+            <p>Virginia’s First-Offender Program (<a class="text-link" href="https://law.lis.virginia.gov/vacode/title18.2/chapter7/section18.2-251/" target="_blank" rel="noopener noreferrer">VA Code § 18.2-251</a>) offers a vital lifeline for those facing their first mistake, but entering the program requires a strategic approach to the court. Because of our history in the prosecutor's office, we know exactly what local Commonwealth’s Attorneys look for when approving a diversion. We advocate for our clients to secure these dismissals, ensuring a single incident doesn't result in a permanent criminal record that could hinder future employment, housing opportunities, or professional licensure.</p>
+          </div>
+        </article>
+        <article class="dp-article">
+          <div class="dp-photo"><img src="https://cdn.jsdelivr.net/gh/cooper864/fellers-dui-page@f1d8e8e5061e16a2fe2a970d5991acb7187380f4/drug-possession/images/web/attorneys-office.jpg" alt="Brandon and Kristin Fellers, dedicated partners at Fellers Law" width="900" height="1124" loading="lazy"></div>
+          <div class="dp-article-body">
+            <span class="dp-num">04</span>
+            <h3>The Collaborative Dedicated Partners Advantage</h3>
+            <p>A routine traffic stop that escalates into an illegal vehicle search and drug seizure requires intense constitutional scrutiny. When you hire Fellers Law, your case isn't handed off to a junior associate. As a team of collaborative, dedicated partners, Brandon and Kristin personally apply this same rigorous scrutiny to overlapping traffic stops and <a target="_top" class="text-link" href="https://fellers-law.com/dui-lawyer-1">impaired driving investigations</a>, ensuring your rights are upheld. Our drug charge defense attorneys analyze the stop from every angle—from the initial probable cause to the final chemical test—to provide a unified, powerhouse defense.</p>
+          </div>
+        </article>
+        <article class="dp-article">
+          <div class="dp-photo">
+            <span class="dp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span>
+            <div class="dp-img" style="background-image:url('https://img1.wsimg.com/isteam/getty/2248139699/:/rs=w:1200,h:600,cg:true,m/cr=w:1200,h:600')"></div>
+          </div>
+          <div class="dp-article-body">
+            <span class="dp-num">05</span>
+            <h3>Why Experience in the Norfolk and Chesapeake Courts Matters</h3>
+            <p>The dynamics of a drug case can change significantly based on which side of the city line you are on. By leveraging our combined decades of experience and familiarity with the specific dynamics of the Chesapeake and Norfolk courthouses, we can anticipate the Commonwealth's tactics before they are even deployed.</p>
+            <p>When you need a drug charge defense attorney in Virginia Beach, VA, you deserve a dedicated legal team whose seamless collaboration provides you with round-the-clock strategic thinking and a defense built to withstand the toughest prosecutorial tactics.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE RESULTS -->
+  <section class="dp-results">
+    <div class="dp-results-bg" style="background-image:url('https://img1.wsimg.com/isteam/getty/1700590645/:/rs=w:1600,h:800,cg:true,m/cr=w:1600,h:800')"></div>
+    <div class="wrap">
+      <div class="dp-results-head">
+        <span class="eyebrow">Proven Results</span>
+        <h2>Representative Case Results</h2>
+        <p>At Fellers Law, we know that facing drug charges—whether a first-time misdemeanor or a serious felony—requires a defense that gets results. While maintaining strict client confidentiality, below is a selection of anonymized results demonstrating how we dismantle drug cases:</p>
+      </div>
+      <ul class="dp-cases">
+        <li class="dp-case">
+          <span class="dp-court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg>Norfolk Circuit Court</span>
+          <h3>Felony Possession of a Schedule I/II Substance (Constructive Possession)</h3>
+          <dl>
+            <div><dt>The Strategy</dt><dd>Challenged the Commonwealth's assertion of "dominion and control" after narcotics were found in a vehicle with multiple occupants. We filed a motion to suppress based on an unconstitutional prolongation of a routine traffic stop.</dd></div>
+            <div class="dp-result"><dt>Result</dt><dd>Evidence Suppressed; Case Dismissed.</dd></div>
+          </dl>
+        </li>
+        <li class="dp-case">
+          <span class="dp-court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg>Hampton Roads Military Command</span>
+          <h3>UCMJ Article 112a / Wrongful Use of a Controlled Substance</h3>
+          <dl>
+            <div><dt>The Strategy</dt><dd>Aggressively challenged the chain of custody and testing protocols of a positive urinalysis result, leveraging our deep understanding of military administrative and disciplinary procedures.</dd></div>
+            <div class="dp-result"><dt>Result</dt><dd>Command opted for non-judicial punishment (NJP) with retention. The service member avoided a court-martial and administrative separation, saving their military career.</dd></div>
+          </dl>
+        </li>
+        <li class="dp-case">
+          <span class="dp-court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg>Chesapeake General District Court</span>
+          <h3>First-Offense Drug Possession</h3>
+          <dl>
+            <div><dt>The Strategy</dt><dd>Navigated the local prosecutorial priorities to secure entry into the <a class="text-link" style="color:var(--gold-400)" href="https://law.lis.virginia.gov/vacode/title18.2/chapter7/section18.2-251/" target="_blank" rel="noopener noreferrer">VA Code Section 18.2-251</a> first-offender program, despite initial pushback from the arresting officer.</dd></div>
+            <div class="dp-result"><dt>Result</dt><dd>Charge Dismissed upon completion. The client avoided a permanent criminal record, protecting their future employment opportunities.</dd></div>
+          </dl>
+        </li>
+      </ul>
+      <p class="dp-disclaimer">Disclaimer: The results of specific cases reported are not a guarantee or prediction of similar results in future cases. Every criminal case is unique, and the outcome depends on a variety of distinct factors, including the specific facts, the jurisdiction, and the available evidence.</p>
+      <div class="dp-urgent">
+        <p><strong>Available 24/7 for Emergency Legal Intervention.</strong>Drug arrests don't just happen during business hours. <a target="_top" class="text-link" href="https://fellers-law.com/contact-us-1">Contact Fellers Law</a> immediately to protect your constitutional rights, your career, and your freedom.</p>
+        <a target="_top" class="btn btn-gold" href="tel:+17579903138">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Call 757-990-3138
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dp-faq">
+    <div class="wrap">
+      <div class="dp-head">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="dp-faq-grid">
+        <details open>
+          <summary><span class="q">1</span><span class="t">Can the police search my vehicle for drugs during a routine traffic stop?</span></summary>
+          <div class="answer"><p>In Virginia, law enforcement generally needs probable cause or your explicit consent to search your vehicle. While certain situations—such as illegal items being in plain view—allow for a search without a warrant, you have the right to respectfully refuse a search if an officer asks for permission. If an illegal search occurred, a drug charge defense attorney may be able to have the evidence suppressed.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">2</span><span class="t">What is the difference between a misdemeanor and a felony drug charge in Virginia?</span></summary>
+          <div class="answer"><p>The classification depends primarily on the "Schedule" of the substance. Possession of Schedule I or II drugs, such as cocaine or heroin, is typically prosecuted as a Class 5 felony. Possession of Schedule III, IV, or V substances, which often include certain prescription medications, is generally handled as a misdemeanor. Regardless of the classification, both can result in a permanent criminal record.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">3</span><span class="t">What should I do if I am arrested for possession in Virginia Beach, VA?</span></summary>
+          <div class="answer"><p>The most important step is to remain silent and avoid discussing the details of your case with anyone until you have legal representation. Anything you say to law enforcement can be used to build a case against you. Contacting a drug possession lawyer immediately ensures that your rights are protected during questioning and that your defense strategy begins as early as possible. Our firm can step in immediately to handle all communications with investigators on your behalf, ensuring you do not accidentally self-incriminate.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">4</span><span class="t">Can a drug possession charge be dismissed if it is my first offense?</span></summary>
+          <div class="answer"><p>Yes, Virginia offers a first-offender diversion program under VA Code § 18.2-251. If you qualify and successfully complete requirements such as drug education, community service, and a period of good behavior, the court may dismiss the charge. Fellers Law can help determine if you are eligible for this program and advocate for your entry into it to protect your future.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the police search my vehicle for drugs during a routine traffic stop?", "acceptedAnswer": {"@type": "Answer", "text": "In Virginia, law enforcement generally needs probable cause or your explicit consent to search your vehicle. While certain situations—such as illegal items being in plain view—allow for a search without a warrant, you have the right to respectfully refuse a search if an officer asks for permission. If an illegal search occurred, a drug charge defense attorney may be able to have the evidence suppressed."}}, {"@type": "Question", "name": "What is the difference between a misdemeanor and a felony drug charge in Virginia?", "acceptedAnswer": {"@type": "Answer", "text": "The classification depends primarily on the \"Schedule\" of the substance. Possession of Schedule I or II drugs, such as cocaine or heroin, is typically prosecuted as a Class 5 felony. Possession of Schedule III, IV, or V substances, which often include certain prescription medications, is generally handled as a misdemeanor. Regardless of the classification, both can result in a permanent criminal record."}}, {"@type": "Question", "name": "What should I do if I am arrested for possession in Virginia Beach, VA?", "acceptedAnswer": {"@type": "Answer", "text": "The most important step is to remain silent and avoid discussing the details of your case with anyone until you have legal representation. Anything you say to law enforcement can be used to build a case against you. Contacting a drug possession lawyer immediately ensures that your rights are protected during questioning and that your defense strategy begins as early as possible. Our firm can step in immediately to handle all communications with investigators on your behalf, ensuring you do not accidentally self-incriminate."}}, {"@type": "Question", "name": "Can a drug possession charge be dismissed if it is my first offense?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Virginia offers a first-offender diversion program under VA Code § 18.2-251. If you qualify and successfully complete requirements such as drug education, community service, and a period of good behavior, the court may dismiss the charge. Fellers Law can help determine if you are eligible for this program and advocate for your entry into it to protect your future."}}]}</script>
+
+  <!-- FINAL CTA -->
+  <section class="dp-final">
+    <div class="wrap dp-final-inner">
+      <h2>Your Future is Worth Fighting For! <span class="gold">Call Fellers Law.</span></h2>
+      <a target="_top" class="btn btn-gold" href="tel:+17579903138">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Call 757-990-3138
+      </a>
+    </div>
+  </section>
+</div>
